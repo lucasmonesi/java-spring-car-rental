@@ -32,6 +32,8 @@ public class Carro {
 
     public Long getId() { return id; }
 
+    public boolean isAlugado() { return alugado; }
+
     public String getModel() { return model; }
     public void setModel(String model) {
         this.model = model;
@@ -62,8 +64,6 @@ public class Carro {
     public void setPlaca(String placa) {
         this.placa = placa;
     }
-
-    public boolean isAlugado() { return alugado; }
 
     public void alugar(){
         if (alugado){
