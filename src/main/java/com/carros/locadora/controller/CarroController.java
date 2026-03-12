@@ -40,8 +40,13 @@ public class CarroController {
         return service.devolverCarro(id);
     }
 
-    @DeleteMapping("/{id}/deletar")
-    public List<Carro> deletar(Long id){
+    @PutMapping("/{id}")
+    public Carro atualizar(@PathVariable Long id, @RequestBody Carro carro){
+        return service.atualizarCarro(id, carro);
+    }
+
+    @DeleteMapping("/{id}")
+    public List<Carro> deletar(@PathVariable Long id){
         return service.deletar(id);
     }
 }

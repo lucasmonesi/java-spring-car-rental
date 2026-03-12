@@ -40,6 +40,18 @@ public class CarroService {
         return repository.save(carro);
     }
 
+    public Carro atualizarCarro(Long id, Carro dadosAtualizados){
+        Carro carro = buscarPorId(id);
+
+        carro.setModel(dadosAtualizados.getModel());
+        carro.setMarca(dadosAtualizados.getMarca());
+        carro.setCor(dadosAtualizados.getCor());
+        carro.setAno(dadosAtualizados.getAno());
+        carro.setPlaca(dadosAtualizados.getPlaca());
+
+        return repository.save(carro);
+    }
+
     public List<Carro> deletar(Long id){
         Carro carro = buscarPorId(id);
         repository.delete(carro);
